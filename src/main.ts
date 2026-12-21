@@ -3,7 +3,7 @@ const {invoke}=__TAURI__.core
 const log=document.querySelector("article")!
 const label=document.querySelector("p")!
 label.textContent=await invoke<string>("status")
-log.textContent="Qwen3 · 이 Mac에서 실행"
+log.textContent="오프라인 모델을 시작하는 중…"
 export {}
 const form=document.querySelector("form")!
 const input=document.querySelector("input")!
@@ -102,4 +102,13 @@ taskForm.onsubmit = async event => {
     taskStop.disabled = true
     taskStart.disabled = send.disabled = false
   }
+}
+
+send.disabled = taskStart.disabled = true
+try {
+  await invoke("prepare_model")
+  log.textContent = "Qwen3 · 이 Mac에서 실행"
+  send.disabled = taskStart.disabled = false
+} catch (error) {
+  log.textContent = String(error)
 }

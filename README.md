@@ -1,7 +1,7 @@
 # Personal Agent
 M1용 개인 비서의 개발 버전. 현재 검증 범위는 [진행 기록](docs/progress.md)을 기준으로 한다.
 
-## 설치 · Apple Silicon Mac
+## 공개 다운로드 · Apple Silicon Mac
 
 [Personal Agent v0.1.0 다운로드 (.dmg)](https://github.com/hjy0221/personal-ai-agent/releases/download/v0.1.0/Personal.Agent_0.1.0_aarch64.dmg)
 
@@ -21,6 +21,19 @@ Apple Silicon Mac과 macOS 14 이상이 필요합니다. 모델 다운로드에 
 
 - `ollama: command not found`가 나오면 Ollama 앱을 실행한 뒤 터미널을 새로 열어 다시 시도합니다. CLI 연결을 건너뛰었다면 `/Applications/Ollama.app/Contents/Resources/ollama pull qwen3:4b-instruct`를 사용할 수 있습니다.
 - **로컬 응답 없음**이 나오면 Ollama가 실행 중인지 확인하고, 위 모델 다운로드 명령이 완료됐는지 확인합니다.
+
+## 완전 오프라인 DMG 빌드
+
+오프라인 패키지는 공식 Ollama v0.40.25의 실행 파일과 Qwen3 4B Instruct 모델을 함께 담습니다. 사용자는 DMG에서 앱을 응용 프로그램으로 옮기고 실행하면 됩니다. 설치와 사용 중 모델을 내려받거나 Ollama를 따로 실행할 필요가 없습니다. 앱이 종료되면 전용 Ollama 프로세스도 종료됩니다.
+
+빌드 머신에서 공식 Ollama 앱을 설치하고 `qwen3:4b-instruct`를 한 번 받은 뒤, Python 3가 있는 상태로 아래 명령을 실행합니다. 두 번째 인수는 모델 저장 경로입니다.
+
+```sh
+bash scripts/setup.sh
+bash scripts/build-offline.sh /Applications/Ollama.app ~/.ollama/models
+```
+
+생성된 DMG는 `target/aarch64-apple-darwin/release/bundle/dmg/`에 있습니다. 서명 및 공증은 배포 환경의 Developer ID 설정을 사용합니다. 현재 GitHub의 v0.1.0 다운로드는 별도 Ollama 설치가 필요한 경량 패키지입니다.
 
 ## 예시 · 회의 메모 분석
 

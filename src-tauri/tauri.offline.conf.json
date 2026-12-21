@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "bundle": {
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "files": {
+        "Resources/offline-runtime": "offline-runtime"
+      }
+    }
+  }
+}
