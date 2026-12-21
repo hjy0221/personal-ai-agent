@@ -3,28 +3,19 @@ M1용 개인 비서의 개발 버전. 현재 검증 범위는 [진행 기록](do
 
 ## 설치 · 완전 오프라인 DMG
 
-Apple Silicon Mac과 macOS 14 이상에서 사용합니다.
+[**완전 오프라인 DMG 다운로드 · v0.2.1**](https://github.com/hjy0221/personal-ai-agent/releases/download/v0.2.1/Personal.Agent_0.2.1_aarch64.dmg)
 
-1. `Personal Agent_0.2.0_aarch64.dmg`를 엽니다.
-2. **Personal Agent**를 **응용 프로그램**에 끌어 놓은 다음 DMG를 추출합니다.
+Apple Silicon Mac과 macOS 14 이상에서 사용합니다. 내려받는 파일은 약 1.8 GiB입니다.
+
+1. 다운로드한 DMG를 엽니다.
+2. **Personal Agent**를 **응용 프로그램**으로 끌어 놓고 디스크 이미지를 꺼냅니다.
 3. **응용 프로그램**에서 **Personal Agent**를 엽니다. 모델이 준비되면 “안녕”을 보내 연결을 확인할 수 있습니다.
 
-Ollama 실행기와 Qwen3 4B Instruct 모델이 포함되어 있습니다. 설치 후 인터넷 연결, 계정, 터미널 명령 없이 사용할 수 있습니다.
-
-**다운로드 상태** · 오프라인 DMG는 2.50 GiB로 GitHub Release의 단일 파일 한도를 초과합니다. 공개 다운로드는 아직 제공하지 않습니다. 아래 절차로 DMG를 빌드할 수 있습니다. 현재 빌드는 Apple 공증이 적용되지 않아 macOS가 실행을 제한할 수 있습니다.
+Ollama 실행기와 Qwen3 4B Instruct 모델이 들어 있습니다. 별도 설치, 모델 다운로드, 계정, 터미널 명령 없이 오프라인에서 사용할 수 있습니다. 현재 빌드는 Apple 공증을 받지 않아 macOS에서 실행이 제한될 수 있습니다.
 
 ## 완전 오프라인 DMG 빌드
 
-오프라인 패키지는 공식 Ollama v0.40.25의 실행 파일과 Qwen3 4B Instruct 모델을 함께 담습니다. 사용자는 DMG에서 앱을 응용 프로그램으로 옮기고 실행하면 됩니다. 설치와 사용 중 모델을 내려받거나 Ollama를 따로 실행할 필요가 없습니다. 앱이 종료되면 전용 Ollama 프로세스도 종료됩니다.
-
-빌드 머신에서 공식 Ollama 앱을 설치하고 `qwen3:4b-instruct`를 한 번 받은 뒤, Python 3가 있는 상태로 아래 명령을 실행합니다. 두 번째 인수는 모델 저장 경로입니다.
-
-```sh
-bash scripts/setup.sh
-bash scripts/build-offline.sh /Applications/Ollama.app ~/.ollama/models
-```
-
-생성된 DMG는 `target/aarch64-apple-darwin/release/bundle/dmg/`에 있습니다. 서명 및 공증은 배포 환경의 Developer ID 설정을 사용합니다.
+[macOS 빌드 문서](docs/macos.md#단일-공개-dmg-빌드)에서 공개 배포판과 동일한 모델을 검증하고 패키징하는 방법을 확인할 수 있습니다.
 
 ## 예시 · 회의 메모 분석
 
