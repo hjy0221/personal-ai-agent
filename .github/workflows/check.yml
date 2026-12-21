@@ -1,0 +1,16 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm install -g pnpm@11.25.0
+      - run: rustup update stable && rustup default stable
+      - run: bash scripts/setup.sh && bash scripts/test.sh
+      - run: pnpm tauri build --target aarch64-apple-darwin --bundles app

@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"tauri":"tauri","ui":"tsc && cp src/index.html dist/"},"devDependencies":{"typescript":"latest","@tauri-apps/cli":"2"}}

@@ -1,0 +1,1 @@
+{"compilerOptions":{"rootDir":"src","target":"ES2022","strict":true,"outDir":"dist","module":"ESNext"},"include":["src"]}

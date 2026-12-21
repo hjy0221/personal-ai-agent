@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>Personal Agent</title><style>body{background:#101922;color:#eef6ff;font:16px system-ui;margin:7%}small{color:#65dec1;letter-spacing:2px}h1{font-size:32px}article{white-space:pre-wrap;background:#192938;padding:20px;border-radius:16px;overflow:auto;height:32vh;line-height:1.7}form{display:flex;gap:10px;margin-top:20px}input,button{font:inherit;border:0;border-radius:12px;padding:14px}input{flex:1;background:#233546;color:white}button{background:#65dec1}button:disabled{opacity:.5}#memory-form,#task-form{display:grid;gap:10px}textarea{font:inherit;padding:10px;background:#233546;color:white;border:1px solid #758596;border-radius:8px}summary{cursor:pointer}#task-result{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style><h1>작업 공간</h1><p id="state">연결 중…</p><article aria-live="polite">로컬 엔진을 확인하고 있습니다.</article><form><input required maxlength="2000" placeholder="작업을 입력하세요"><button>보내기</button><button type="button" disabled>중지</button><button type="reset">새 대화</button></form><p>Qwen3는 Ollama에서 로컬로 실행됩니다.</p><details><summary>자율 실행 · 텍스트 파일 분석</summary>
+<form id="task-form">
+<label for="task-goal">작업 목표</label>
+<input id="task-goal" required maxlength="1000" placeholder="회의 메모에서 결정 사항과 후속 작업을 정리해 줘">
+<label for="task-file">UTF-8 텍스트 파일 · 최대 8 KB</label>
+<input id="task-file" type="file" accept=".txt,.md,.csv,.log,text/plain" required>
+<div><button type="submit">작업 시작</button> <button type="button" id="task-stop" disabled>중지</button></div>
+</form>
+<pre id="task-result" aria-live="polite"></pre>
+</details><details><summary>장기 기억</summary>
+<form id="memory-form">
+<label for="memory">답변에 반영할 내 선호와 업무 맥락</label>
+<textarea id="memory" maxlength="800" rows="3" placeholder="예: 기본 답변은 한국어로 짧게"></textarea>
+<div><button type="submit">저장</button> <button type="button" id="forget">저장 내용 지우기</button></div>
+</form>
+<p id="memory-status" role="status">이 앱에 저장되며 로컬 모델의 답변에 반영됩니다.</p>
+</details><script type="module" src="main.js"></script></html>
