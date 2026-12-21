@@ -3,9 +3,24 @@ M1용 개인 비서의 개발 버전. 현재 검증 범위는 [진행 기록](do
 
 ## 설치 · Apple Silicon Mac
 
-1. [Ollama for macOS](https://ollama.com/download/mac)를 설치해 실행하고 터미널에서 `ollama pull qwen3:4b-instruct`를 실행합니다.
-2. [GitHub Releases](https://github.com/hjy0221/personal-ai-agent/releases)에서 ARM64 DMG를 다운로드합니다.
-3. DMG를 열고 Personal Agent를 Applications로 옮긴 뒤 실행합니다. 이 초기 빌드는 Apple 공증이 적용되지 않아 macOS에서 실행을 제한할 수 있습니다. 소스 빌드 방법은 아래에 있습니다.
+[Personal Agent v0.1.0 다운로드 (.dmg)](https://github.com/hjy0221/personal-ai-agent/releases/download/v0.1.0/Personal.Agent_0.1.0_aarch64.dmg)
+
+Apple Silicon Mac과 macOS 14 이상이 필요합니다. 모델 다운로드에 약 2.5GB의 저장 공간과 인터넷 연결이 필요합니다.
+
+1. DMG를 열고 **Personal Agent**를 **응용 프로그램**에 끌어 놓습니다.
+2. [Ollama for macOS](https://ollama.com/download/mac)를 설치하고 실행합니다.
+3. 터미널을 열고 아래 명령을 한 번 실행합니다. 다운로드가 끝나면 Personal Agent를 열고 “안녕”을 보내 연결을 확인합니다.
+
+   ```sh
+   ollama pull qwen3:4b-instruct
+   ```
+
+이 초기 DMG는 Apple 공증이 적용되지 않아 macOS에서 실행이 제한될 수 있습니다. 아래 소스 빌드 방법도 제공됩니다. 대화에 계정이나 API 키는 필요하지 않습니다.
+
+### 설치 문제
+
+- `ollama: command not found`가 나오면 Ollama 앱을 실행한 뒤 터미널을 새로 열어 다시 시도합니다. CLI 연결을 건너뛰었다면 `/Applications/Ollama.app/Contents/Resources/ollama pull qwen3:4b-instruct`를 사용할 수 있습니다.
+- **로컬 응답 없음**이 나오면 Ollama가 실행 중인지 확인하고, 위 모델 다운로드 명령이 완료됐는지 확인합니다.
 
 ## 예시 · 회의 메모 분석
 
